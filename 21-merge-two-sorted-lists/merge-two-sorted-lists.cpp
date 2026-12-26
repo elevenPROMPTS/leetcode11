@@ -10,17 +10,45 @@
  */
 class Solution {
 public:
-    ListNode* mergeTwoLists(ListNode* head1, ListNode* head2) {
-        if(head1 == NULL || head2 == NULL){
-            return head1 == NULL ? head2 : head1;
+    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+        // Create a dummy node for the new list
+        ListNode* dummy = new ListNode(-1);
+        ListNode* temp = dummy;
+
+        // Traverse list1 and copy values
+        while (list1 != nullptr) {
+            temp->next = new ListNode(list1->val);
+            temp = temp->next;
+            list1 = list1->next;
         }
-        if(head1->val <= head2->val){
-            head1->next = mergeTwoLists(head1->next , head2);
-            return head1;
+
+        // Traverse list2 and copy values
+        while (list2 != nullptr) {
+            temp->next = new ListNode(list2->val);
+            temp = temp->next;
+            list2 = list2->next;
         }
-        else{
-            head2->next = mergeTwoLists(head1, head2->next);
-            return head2;
+
+        // Store all values in an array
+        vector<int> arr;
+        temp = dummy->next;
+
+        while (temp != nullptr) {
+            arr.push_back(temp->val);
+            temp = temp->next;
         }
+
+        // Sort values
+        sort(arr.begin(), arr.end());
+
+        // Copy sorted values back into the new list
+        temp = dummy->next;
+
+        for (int x : arr) {
+            temp->val = x;
+            temp = temp->next;
+        }
+
+        return dummy->next;
     }
 };
